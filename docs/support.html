@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поддержка — Pace</title>
+    <meta name="description" content="Помощь по Pace и Pace Coach: задайте вопрос, сообщите об ошибке. Мы читаем каждое сообщение.">
+    <link rel="icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="brand">
+        <img src="icon.png" alt="">
+        <span>Pace</span>
+    </a>
+    <div class="links">
+        <a href="index.html">Главная</a>
+        <a href="privacy.html">Приватность</a>
+        <a href="terms.html">Условия</a>
+    </div>
+</nav>
+
+<div class="container">
+
+<h1>Поддержка</h1>
+<p>
+    Нужна помощь с Pace или Pace Coach? Нашли ошибку или есть пожелание?
+    Заполните форму ниже — мы ответим по email. Можно также написать напрямую на
+    <a href="mailto:aleksey.elizaryev@gmail.com">aleksey.elizaryev@gmail.com</a>.
+</p>
+
+<form action="https://formsubmit.co/aleksey.elizaryev@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Pace — обращение в поддержку">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="_next" value="https://alekseyelizaryev.github.io/pace/support.html?sent=1">
+    <input type="text" name="_honey" style="display:none">
+
+    <div>
+        <label for="name">Ваше имя</label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+    </div>
+    <div>
+        <label for="email">Ваш email (для ответа)</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+    </div>
+    <div>
+        <label for="app">Приложение</label>
+        <input type="text" id="app" name="app" placeholder="Pace (бегун) или Pace Coach (тренер)">
+    </div>
+    <div>
+        <label for="subject">Тема</label>
+        <input type="text" id="subject" name="subject" required>
+    </div>
+    <div>
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" required placeholder="Опишите, что происходит: версия iOS, модель iPhone, что делали, что ожидали и что получилось. Скриншоты помогают!"></textarea>
+    </div>
+
+    <button type="submit">Отправить</button>
+</form>
+
+<h2>Частые вопросы</h2>
+
+<h3>Сильно ли Pace садит батарею?</h3>
+<p>Нет. Pace использует Significant Location Changes и короткие GPS-burst'ы — GPS-чип активен менее 1% времени. Прогноз: 2–5% батареи за 10-часовой забег. Обычный фитнес-трекер расходует 25–40%.</p>
+
+<h3>Тренер видит меня всегда?</h3>
+<p>Нет. Координаты собираются <strong>только во время активного забега</strong>, после нажатия «Старт», и только тренером того забега, в который вы вступили. После «Стоп» трекинг прекращается. Между забегами фонового отслеживания нет.</p>
+
+<h3>Как присоединиться к забегу?</h3>
+<p>Получите от тренера 6-значный код приглашения, откройте Pace → введите код. Забег появится в списке с картой маршрута.</p>
+
+<h3>Я тренер — как создать забег?</h3>
+<p>Откройте Pace Coach → Профиль → «Добавить забег». Укажите название, дату, при желании загрузите GPX-трек (дистанция посчитается из него), опубликуйте и поделитесь кодом приглашения.</p>
+
+<h3>Можно ли использовать Pace как SOS?</h3>
+<p>Нет. Pace передаёт точку раз в ~5 минут и не делает экстренных вызовов. На опасных трейлах используйте Garmin inReach или спутниковую связь. Подробнее в <a href="terms.html">Условиях</a>.</p>
+
+<h3>Как удалить аккаунт и данные?</h3>
+<p>Pace → Профиль → Выйти, затем напишите нам на email с просьбой полного удаления. См. <a href="privacy.html">Политику конфиденциальности</a>.</p>
+
+<h3>Забег пропал / не сохраняется?</h3>
+<p>Убедитесь, что есть подключение к интернету, и попробуйте снова. Если проблема повторяется — напишите через форму выше с указанием версии приложения и устройства.</p>
+
+</div>
+
+<footer>
+    <div>
+        <a href="index.html">Главная</a>
+        <a href="support.html">Поддержка</a>
+        <a href="privacy.html">Приватность</a>
+        <a href="terms.html">Условия</a>
+    </div>
+    <p>© 2026 Pace. Все права защищены.</p>
+</footer>
+
+<script>
+    if (new URLSearchParams(location.search).get('sent') === '1') {
+        var n = document.createElement('div');
+        n.textContent = 'Спасибо! Сообщение отправлено — ответим по email.';
+        n.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#D4FF3A;color:#0E0E12;padding:12px 20px;border-radius:10px;z-index:9999;font:600 14px -apple-system,sans-serif;';
+        document.body.appendChild(n);
+        setTimeout(function(){ n.remove(); }, 5000);
+    }
+</script>
+
+</body>
+</html>
